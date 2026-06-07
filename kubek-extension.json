@@ -1,0 +1,181 @@
+{
+  "manifestVersion": 1,
+  "id": "com.kubek.sentinel",
+  "name": "Sentinel",
+  "version": "1.0.0",
+  "description": "A full-surface example exercising every Kubek extension capability",
+  "author": { "name": "seeeroy", "url": "https://github.com/Seeroy" },
+  "license": "MIT",
+  "homepage": "https://kubekpanel.ru",
+  "icon": "icon.png",
+  "keywords": [
+    "watchdog",
+    "monitoring",
+    "notifications",
+    "stats",
+    "example",
+    "full-surface"
+  ],
+  "engines": { "kubek": ">=4.0.0" },
+  "permissions": {
+    "declares": [
+      {
+        "key": "ext.sentinel.view",
+        "label": "View Sentinel",
+        "group": "Sentinel"
+      },
+      {
+        "key": "ext.sentinel.control",
+        "label": "Run server actions via Sentinel",
+        "group": "Sentinel"
+      },
+      {
+        "key": "ext.sentinel.configure",
+        "label": "Configure Sentinel",
+        "group": "Sentinel"
+      }
+    ],
+    "requires": [
+      "events:server",
+      "events:logs",
+      "events:players",
+      "events:tasks",
+      "events:backups",
+      "events:auth",
+      "events:files",
+      "servers:read",
+      "servers:control",
+      "http:routes",
+      "http:outbound",
+      "storage",
+      "settings",
+      "commands",
+      "tasks"
+    ]
+  },
+  "backend": {
+    "entry": "backend/index.ts",
+    "isolation": "in-process",
+    "events": [
+      "server.started",
+      "server.running",
+      "server.stopped",
+      "server.crashed",
+      "server.log",
+      "player.joined",
+      "player.left",
+      "task.completed",
+      "backup.created",
+      "user.login",
+      "file.changed"
+    ]
+  },
+  "frontend": {
+    "entry": "frontend/index.ts",
+    "contributes": {
+      "sidebar": [
+        {
+          "id": "sentinel",
+          "label": "ext.sentinel.title",
+          "icon": "ShieldCheck",
+          "route": "com.kubek.sentinel/Panel",
+          "permission": "ext.sentinel.view",
+          "section": "integrations"
+        }
+      ],
+      "slots": [
+        {
+          "slot": "dashboard.header",
+          "component": "DashboardHeader",
+          "order": 10
+        },
+        {
+          "slot": "server.console.actions",
+          "component": "ConsoleActions",
+          "order": 20
+        },
+        {
+          "slot": "settings.footer",
+          "component": "SettingsFooter",
+          "order": 30
+        }
+      ],
+      "serverTabs": [
+        {
+          "id": "sentinel",
+          "label": "ext.sentinel.tab",
+          "component": "ServerTab",
+          "permission": "ext.sentinel.view"
+        }
+      ],
+      "dashboardWidgets": [
+        {
+          "id": "sentinel",
+          "label": "ext.sentinel.widget",
+          "component": "DashboardWidget",
+          "defaultSize": { "w": 1, "h": 2 }
+        }
+      ],
+      "settingsPanels": [
+        {
+          "id": "sentinel",
+          "label": "ext.sentinel.settings",
+          "component": "SettingsPanel",
+          "permission": "ext.sentinel.configure"
+        }
+      ]
+    }
+  },
+  "settingsSchema": [
+    {
+      "key": "enabled",
+      "type": "boolean",
+      "label": "ext.sentinel.cfg.enabled",
+      "default": true
+    },
+    {
+      "key": "messagePrefix",
+      "type": "string",
+      "label": "ext.sentinel.cfg.messagePrefix",
+      "description": "ext.sentinel.cfg.messagePrefix.desc",
+      "default": "[Sentinel]"
+    },
+    {
+      "key": "crashAlertThreshold",
+      "type": "number",
+      "label": "ext.sentinel.cfg.crashAlertThreshold",
+      "description": "ext.sentinel.cfg.crashAlertThreshold.desc",
+      "default": 3,
+      "rules": "required|min:0|max:50"
+    },
+    {
+      "key": "notifyOn",
+      "type": "multiselect",
+      "label": "ext.sentinel.cfg.notifyOn",
+      "options": [
+        "crashed",
+        "started",
+        "stopped",
+        "player_join",
+        "player_leave",
+        "backup"
+      ],
+      "default": ["crashed", "backup"]
+    },
+    {
+      "key": "notifyStyle",
+      "type": "select",
+      "label": "ext.sentinel.cfg.notifyStyle",
+      "options": ["plain", "discord", "slack"],
+      "default": "discord"
+    },
+    {
+      "key": "webhookUrl",
+      "type": "secret",
+      "label": "ext.sentinel.cfg.webhookUrl",
+      "description": "ext.sentinel.cfg.webhookUrl.desc",
+      "secret": true,
+      "rules": "url"
+    }
+  ]
+}

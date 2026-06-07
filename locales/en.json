@@ -1,0 +1,33 @@
+{
+  "ext.sentinel.title": "Sentinel",
+  "ext.sentinel.description": "Watchdog, notifications and live stats",
+  "ext.sentinel.tab": "Sentinel",
+  "ext.sentinel.widget": "Sentinel",
+  "ext.sentinel.settings": "Sentinel settings",
+  "ext.sentinel.disabled": "disabled",
+
+  "ext.sentinel.perm.view": "View Sentinel",
+  "ext.sentinel.perm.control": "Run server actions via Sentinel",
+  "ext.sentinel.perm.configure": "Configure Sentinel",
+
+  "ext.sentinel.stat.starts": "Starts",
+  "ext.sentinel.stat.crashes": "Crashes",
+  "ext.sentinel.stat.players": "Players",
+  "ext.sentinel.stat.servers": "Servers",
+
+  "ext.sentinel.action.announce": "Announce",
+  "ext.sentinel.action.broadcast": "Broadcast",
+  "ext.sentinel.action.save": "Save",
+  "ext.sentinel.action.test": "Test webhook",
+  "ext.sentinel.broadcast.placeholder": "Command to send to all running servers (e.g. save-all)",
+
+  "ext.sentinel.cfg.enabled": "Enabled",
+  "ext.sentinel.cfg.messagePrefix": "Message prefix",
+  "ext.sentinel.cfg.messagePrefix.desc": "Prepended to every notification",
+  "ext.sentinel.cfg.crashAlertThreshold": "Crash alert threshold",
+  "ext.sentinel.cfg.crashAlertThreshold.desc": "Send an escalation alert every N crashes (0 disables)",
+  "ext.sentinel.cfg.notifyOn": "Notify on",
+  "ext.sentinel.cfg.notifyStyle": "Notification format",
+  "ext.sentinel.cfg.webhookUrl": "Webhook URL",
+  "ext.sentinel.cfg.webhookUrl.desc": "Discord/Slack/plain webhook for notifications"
+}

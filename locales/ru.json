@@ -1,0 +1,33 @@
+{
+  "ext.sentinel.title": "Sentinel",
+  "ext.sentinel.description": "Мониторинг, уведомления и живая статистика",
+  "ext.sentinel.tab": "Sentinel",
+  "ext.sentinel.widget": "Sentinel",
+  "ext.sentinel.settings": "Настройки Sentinel",
+  "ext.sentinel.disabled": "выключено",
+
+  "ext.sentinel.perm.view": "Просмотр Sentinel",
+  "ext.sentinel.perm.control": "Действия с серверами через Sentinel",
+  "ext.sentinel.perm.configure": "Настройка Sentinel",
+
+  "ext.sentinel.stat.starts": "Запуски",
+  "ext.sentinel.stat.crashes": "Падения",
+  "ext.sentinel.stat.players": "Игроки",
+  "ext.sentinel.stat.servers": "Серверы",
+
+  "ext.sentinel.action.announce": "Объявить",
+  "ext.sentinel.action.broadcast": "Разослать",
+  "ext.sentinel.action.save": "Сохранить",
+  "ext.sentinel.action.test": "Тест вебхука",
+  "ext.sentinel.broadcast.placeholder": "Команда для всех запущенных серверов (например, save-all)",
+
+  "ext.sentinel.cfg.enabled": "Включено",
+  "ext.sentinel.cfg.messagePrefix": "Префикс сообщений",
+  "ext.sentinel.cfg.messagePrefix.desc": "Добавляется в начало каждого уведомления",
+  "ext.sentinel.cfg.crashAlertThreshold": "Порог оповещения о падениях",
+  "ext.sentinel.cfg.crashAlertThreshold.desc": "Слать эскалацию каждые N падений (0 — выключить)",
+  "ext.sentinel.cfg.notifyOn": "Уведомлять о",
+  "ext.sentinel.cfg.notifyStyle": "Формат уведомлений",
+  "ext.sentinel.cfg.webhookUrl": "URL вебхука",
+  "ext.sentinel.cfg.webhookUrl.desc": "Вебхук Discord/Slack/plain для уведомлений"
+}
